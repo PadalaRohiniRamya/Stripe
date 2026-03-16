@@ -1,0 +1,145 @@
+#tag1
+{
+    display: flex;
+    position:relative;
+    top:-40px;
+    left:300px;
+    gap:20px;
+}
+#tag1 a
+{
+    color: black;
+    text-decoration: none;
+}
+.child
+{
+    width:350px;
+    height: 200px;
+    position: relative;
+    top:-420px;
+    left:30px;
+    color:  white;
+    padding:40px;
+}
+section {
+    position: relative; /* This keeps the .child inside this section */
+}
+.logo-slider {
+  overflow: hidden;
+  padding: 60px 0;
+  background: white;
+  position: relative;
+  /* Adds the fade effect on the left and right sides */
+  mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+}
+
+.logo-track {
+  display: flex;
+  width: max-content; /* Important: allows the track to extend as long as needed */
+  animation: scroll 30s linear infinite;
+}
+
+.logo {
+  padding: 0 40px; /* Space between logos */
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  height: 40px; /* Keeps all logos consistent in height */
+  width: auto;
+  display: block;
+}
+
+/* The movement logic */
+@keyframes scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); } /* We move by half because JS duplicates the list */
+}
+
+/* Pause when the user hovers */
+.logo-slider:hover .logo-track {
+  animation-play-state: paused;
+}
+/* 1. Increase the height of the logos */
+.logo img {
+  height: 80px;      /* Increased from 40px to 80px */
+  width: auto;       /* Maintains the logo's proportions */
+  display: block;
+  opacity: 0.7;
+  transition: 0.3s;
+}
+
+/* 2. Add more space between the larger logos */
+.logo {
+  padding: 0 60px;   /* Increased horizontal spacing */
+  display: flex;
+  align-items: center;
+}
+
+/* 3. Hover effect (optional) */
+.logo img:hover {
+  filter: grayscale(0%);
+  opacity: 1;
+  transform: scale(1.1); /* Subtle pop-out effect */
+}
+
+/* 4. Adjust the container height if needed */
+.logo-slider {
+  padding: 80px 0;   /* More vertical padding for the bigger logos */
+  overflow: hidden;
+}
+.main-footer {
+  background-color: #f6f9fc; /* Light gray background like the screenshot */
+  padding: 80px 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.footer-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap; /* Allows columns to wrap on smaller screens */
+  gap: 40px;
+}
+
+.footer-column {
+  flex: 1;
+  min-width: 200px;
+}
+
+.footer-column h4 {
+  color: #1a1f36;
+  font-size: 14px;
+  margin-bottom: 20px;
+  text-transform: capitalize;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-column ul li {
+  margin-bottom: 12px;
+}
+
+.footer-column ul li a {
+  text-decoration: none;
+  color: #4f566b;
+  font-size: 14px;
+  transition: color 0.2s;
+}
+
+.footer-column ul li a:hover {
+  color: #0a2540; /* Darker blue on hover */
+  text-decoration: underline;
+}
+
+/* Responsive: Stacks columns on mobile */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+  }
+}
